@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Detalle de proyecto del portfolio de Ezequiel Amurúa.">
+  <title>Proyecto | Ezequiel Amurúa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .project-detail { max-width: 820px; margin-inline: auto; padding-block: 70px 100px; }
+    .back-link { display: inline-block; margin-bottom: 32px; color: var(--blue); font-size: 14px; font-weight: 700; }
+    .detail-header { padding-bottom: 32px; border-bottom: 1px solid var(--line); }
+    .detail-header h1 { margin: 8px 0 14px; font-family: "Manrope", sans-serif; color: var(--navy); font-size: clamp(38px, 7vw, 58px); line-height: 1.08; }
+    .detail-header p { max-width: 650px; color: var(--muted); }
+    .detail-meta { display: flex; gap: 24px; margin-top: 20px; }.detail-meta div { font-size: 13px; }.detail-meta span { display: block; color: var(--muted); }
+    .detail-section { display: grid; grid-template-columns: 210px 1fr; gap: 30px; padding-block: 28px; border-bottom: 1px solid var(--line); }
+    .detail-section h2 { margin: 4px 0 0; color: var(--navy); font-size: 16px; }.detail-section p { margin: 0; color: var(--muted); }
+    .detail-placeholder { padding: 22px; border: 1px dashed #bdcbd3; border-radius: 4px; background: #fafbfb; color: #7a8790; font-size: 14px; }
+    @media (max-width:700px) { .project-detail { padding-block: 48px 70px; }.detail-section { grid-template-columns: 1fr; gap: 10px; }.detail-meta { flex-direction: column; gap: 8px; } }
+  </style>
+</head>
+<body>
+  <header class="site-header"><nav class="nav container"><a class="brand" href="../index.html" aria-label="Ir al inicio">ez<span>.</span></a><a class="nav-menu" style="display:flex" href="../index.html#proyectos">Todos los proyectos</a></nav></header>
+  <main class="container">
+    <article class="project-detail">
+      <a class="back-link" href="../index.html#proyectos">← Volver a proyectos</a>
+      <header class="detail-header">
+        <span class="status" id="detail-status">Planificado</span>
+        <h1 id="detail-title">Proyecto</h1>
+        <p id="detail-description">Descripción del proyecto.</p>
+        <div class="detail-meta"><div><span>Herramientas</span><strong id="detail-tools">Por definir</strong></div><div><span>Estado</span><strong id="detail-status-text">Planificado</strong></div></div>
+      </header>
+      <section class="detail-section"><h2>Contexto y problema</h2><div class="detail-placeholder">Completar con el contexto del análisis y la situación que originó el proyecto.</div></section>
+      <section class="detail-section"><h2>Pregunta de negocio</h2><div class="detail-placeholder">Redactar la pregunta que se busca responder con los datos.</div></section>
+      <section class="detail-section"><h2>Objetivo del análisis</h2><div class="detail-placeholder">Definir qué decisión o comprensión debería facilitar el análisis.</div></section>
+      <section class="detail-section"><h2>Datos y variables</h2><div class="detail-placeholder">Documentar las fuentes, variables y alcance sin publicar información confidencial.</div></section>
+      <section class="detail-section"><h2>Limpieza y preparación</h2><div class="detail-placeholder">Agregar el proceso de depuración, normalización y transformación realizado.</div></section>
+      <section class="detail-section"><h2>Metodología y herramientas</h2><div class="detail-placeholder">Explicar el enfoque y las herramientas utilizadas.</div></section>
+      <section class="detail-section"><h2>Indicadores y visualizaciones</h2><div class="detail-placeholder">Agregar capturas, gráficos o enlaces a dashboards cuando estén disponibles.</div></section>
+      <section class="detail-section"><h2>Resultados y hallazgos</h2><div class="detail-placeholder">Presentar únicamente resultados verificables del proyecto real.</div></section>
+      <section class="detail-section"><h2>Conclusiones</h2><div class="detail-placeholder">Incorporar conclusiones y próximos pasos relacionados con el problema de negocio.</div></section>
+    </article>
+  </main>
+  <footer class="footer"><div class="container"><p>© <span id="year"></span> Ezequiel Amurúa</p><a href="../index.html">Volver al portfolio ↑</a></div></footer>
+  <script>
+    const projects = { 'analisis-comercial-ventas': ['Análisis comercial y de ventas','Estudio planificado de ventas, variaciones comerciales y comportamiento por período.','Excel · Tablas dinámicas'], 'comparacion-marcas-productos': ['Comparación de marcas y productos','Análisis comparativo de desempeño comercial entre marcas y familias de productos.','Excel · Google Sheets'], 'inventarios-rotacion': ['Análisis de inventarios y rotación','Preparación de indicadores de rotación, reposición y comportamiento del stock.','Excel · Análisis de datos'], 'productos-farmacologicos': ['Productos farmacéuticos y antiparasitarios','Análisis planificado de ventas y estacionalidad de productos de esta categoría.','Excel · Visualización'], 'business-intelligence': ['Business Intelligence y dashboards','Espacio preparado para desarrollar dashboards y presentar indicadores empresariales.','Tableau · Power BI'], 'analisis-sql': ['Análisis de bases de datos mediante SQL','Proyecto preparado para consultar bases relacionales y analizar datos mediante SQL.','SQL · Bases relacionales'] };
+    const slug = new URLSearchParams(location.search).get('project');
+    const data = projects[slug];
+    if (data) { document.title = data[0] + ' | Ezequiel Amurúa'; document.querySelector('#detail-title').textContent = data[0]; document.querySelector('#detail-description').textContent = data[1]; document.querySelector('#detail-tools').textContent = data[2]; }
+    document.querySelector('#year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
