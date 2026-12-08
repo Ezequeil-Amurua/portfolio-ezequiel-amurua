@@ -41,8 +41,14 @@
           <a class="button button-secondary" href="mailto:ezequielamurua@hotmail.com">Contáctame</a>
         </div>
         <div class="social-links" aria-label="Enlaces profesionales">
-          <a href="https://www.linkedin.com/in/ezequielamurua" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-          <a href="mailto:ezequielamurua@hotmail.com">Correo electrónico</a>
+          <a href="https://www.linkedin.com/in/ezequielamurua" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 8.3H3.2V21h3.3V8.3ZM4.9 3A1.9 1.9 0 1 0 4.9 6.8 1.9 1.9 0 0 0 4.9 3ZM21 13.7c0-3.8-2-5.6-4.7-5.6a4.1 4.1 0 0 0-3.7 2V8.3H9.3V21h3.3v-6.3c0-1.7.3-3.3 2.4-3.3 2 0 2.1 1.9 2.1 3.4V21H21v-7.3Z"/></svg>
+            <span>LinkedIn</span>
+          </a>
+          <a href="mailto:ezequielamurua@hotmail.com" aria-label="Enviar correo electrónico">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2V5Zm2 2v.8l8 5.5 8-5.5V7H4Zm16 10V9.9l-7.5 5.2a1 1 0 0 1-1 0L4 9.9V17h16Z"/></svg>
+            <span>Email</span>
+          </a>
         </div>
       </div>
       <div class="hero-profile">
@@ -50,7 +56,7 @@
           <span class="profile-placeholder">EA</span>
           <img src="assets/profile/ezequiel-amurua.jpeg" alt="Ezequiel Amurúa" onerror="this.hidden=true">
         </div>
-        <p>Datos · Procesos · Decisiones</p>
+        <p>Administración · Finanzas · Datos</p>
       </div>
     </section>
 
@@ -77,7 +83,10 @@
             <p class="eyebrow">Portfolio en construcción</p>
             <h2>Proyectos</h2>
           </div>
-          <p>Los proyectos se presentan con su estado actual y se actualizarán a medida que avance su desarrollo.</p>
+        </div>
+        <div class="project-controls" aria-label="Controles del carrusel de proyectos">
+          <button type="button" class="project-control" id="project-prev" aria-label="Proyecto anterior">←</button>
+          <button type="button" class="project-control" id="project-next" aria-label="Proyecto siguiente">→</button>
         </div>
         <div class="project-grid" id="project-grid" aria-live="polite"></div>
       </div>
@@ -100,11 +109,32 @@
           </article>
           <article class="timeline-item">
             <p class="timeline-date">2026 · Certificado aprobado</p>
-            <div><h3>Curso Ejecutivo en Finanzas y Mercado de Capitales</h3><p>UTN BA</p></div>
+            <div>
+              <h3>Curso Ejecutivo en Finanzas y Mercado de Capitales</h3>
+              <p>UTN BA</p>
+              <a class="credential-link" href="https://validator.centrodeelearning.com/validator/j5G3tnEyh2" target="_blank" rel="noopener noreferrer">Ver credencial ↗</a>
+            </div>
+          </article>
+          <article class="timeline-item">
+            <p class="timeline-date">Diciembre 2026 · Completado</p>
+            <div>
+              <h3>Goldman Sachs — Credit Risk</h3>
+              <p>Goldman Sachs · Job Simulation — The Forage</p>
+              <p class="credential-id">ID de credencial: 6b0b49267b85fbf8f21aa805</p>
+              <a class="credential-link" href="https://www.theforage.com/completion-certificates/MBA4MnZTNFEoJZGnk/ETGMhLB5eCrYjcH8o_MBA4MnZTNFEoJZGnk_6ae160f8f2761f067f22ffef_1796319218854_completion_certificate.pdf" target="_blank" rel="noopener noreferrer">Ver certificado ↗</a>
+            </div>
           </article>
           <article class="timeline-item">
             <p class="timeline-date">2024 · Certificado aprobado</p>
-            <div><h3>Desarrollo Web / Programación</h3><p>Coderhouse</p></div>
+            <div>
+              <h3>Desarrollo Web / Programación</h3>
+              <p>Coderhouse</p>
+              <div class="credential-images">
+                <a href="assets/credentials/coderhouse-desarrollo-web.jpg.png" target="_blank" rel="noopener noreferrer"><img src="assets/credentials/coderhouse-desarrollo-web.jpg.png" alt="Certificado Coderhouse Angular Frontend"></a>
+                <a href="assets/credentials/coderhouse-javascript.jpg.png" target="_blank" rel="noopener noreferrer"><img src="assets/credentials/coderhouse-javascript.jpg.png" alt="Certificado Coderhouse JavaScript Flex"></a>
+              </div>
+              <a class="credential-link" href="assets/credentials/coderhouse-desarrollo-web.jpg.png" target="_blank" rel="noopener noreferrer">Ver credencial ↗</a>
+            </div>
           </article>
           <article class="timeline-item">
             <p class="timeline-date">Nivel secundario</p>
@@ -118,33 +148,43 @@
       <div class="container">
         <div class="section-heading">
           <p class="eyebrow">Experiencia laboral</p>
-          <h2>Trayectoria profesional</h2>
+          <h2>Experiencia</h2>
         </div>
-        <div class="experience-list">
-          <article class="experience-card">
-            <div class="experience-meta"><p>Septiembre 2021 – Actualidad</p><p>Buenos Aires</p></div>
-            <h3>Natural Life</h3>
-            <p class="job-title">Asesor de Ventas / Analista de Compras</p>
-            <ul>
-              <li>Análisis semanal de ventas y rotación de productos.</li>
-              <li>Proyección de demanda y elaboración de pedidos de reposición.</li>
-              <li>Control de inventarios y recepción de proveedores.</li>
-              <li>Facturación, caja, arqueos y conciliación de cobros.</li>
-              <li>Atención y asesoramiento comercial.</li>
-            </ul>
+        <div class="experience-timeline">
+          <article class="experience-entry">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="experience-entry-layout">
+              <img src="assets/cv/natural_life_logo.jpg" alt="Natural Life" class="company-logo">
+              <div class="experience-entry-content">
+                <h3>Natural Life</h3>
+                <p class="job-title">Asesor de Ventas / Analista de Compras</p>
+                <div class="experience-chips"><span>Actualidad</span><span>Ciudad Autónoma de Buenos Aires</span></div>
+                <ul>
+                  <li>Análisis semanal de datos de ventas y rotación de productos para la proyección de demanda y elaboración de pedidos de reposición.</li>
+                  <li>Auditoría de inventario, recepción de proveedores y control de mercadería contra factura.</li>
+                  <li>Gestión diaria de facturación, arqueos de cierre, rendición de valores y conciliación de cobros.</li>
+                  <li>Asesoramiento técnico sobre productos veterinarios, farmacéuticos y accesorios, junto con resolución de contingencias operativas.</li>
+                </ul>
+              </div>
+            </div>
           </article>
-          <article class="experience-card">
-            <div class="experience-meta"><p>Enero 2019 – Septiembre 2022</p><p>Campaña Banco Santander</p></div>
-            <h3>CAT Technologies</h3>
-            <p class="job-title">Agente de Contact Center</p>
-            <ul>
-              <li>Gestión de productos bancarios.</li>
-              <li>Plazos fijos y préstamos personales.</li>
-              <li>Tarjetas de crédito y débito.</li>
-              <li>Atención de cuentas y operaciones bancarias.</li>
-              <li>Asistencia en canales digitales y gestión de reclamos.</li>
-              <li>Prevención de fraude.</li>
-            </ul>
+
+          <article class="experience-entry">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="experience-entry-layout">
+              <img src="assets/cv/cat_technologies_logo.jpg" alt="CAT Technologies Argentina" class="company-logo">
+              <div class="experience-entry-content">
+                <h3>CAT Technologies Argentina</h3>
+                <p class="job-title">Agente de Contact Center</p>
+                <div class="experience-chips"><span>Campaña Banco Santander</span><span>Ciudad Autónoma de Buenos Aires</span></div>
+                <ul>
+                  <li>Gestión de productos bancarios: altas, plazos fijos, préstamos personales preacordados y administración de tarjetas de crédito y débito.</li>
+                  <li>Habilitación de productos, reposición y aumento de límites, junto con atención de desconocimiento de consumos y reportes de fraude.</li>
+                  <li>Asistencia en cajas de ahorro y cuentas corrientes, incluyendo transferencias, débitos automáticos y stop debit.</li>
+                  <li>Asistencia operativa en Home Banking y App, carga de reclamos, verificación de identidad y bloqueo de tarjetas por extravío o fraude.</li>
+                </ul>
+              </div>
+            </div>
           </article>
         </div>
       </div>
@@ -159,33 +199,39 @@
         <div class="tools-layout">
           <div>
             <h3>Conocimientos actuales</h3>
-            <div class="tag-list"><span>Excel</span><span>Google Sheets</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Word</span><span>PowerPoint</span><span>Odoo</span><span>PRESEA</span><span>Sesiones</span><span>CRM</span></div>
+            <div class="tag-list">
+              <span>Excel</span><span>Google Sheets</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Word</span><span>PowerPoint</span><span>Odoo</span><span>PRESEA</span><span>Sesiones</span><span>CRM</span>
+            </div>
           </div>
           <div>
             <h3>Formación en curso</h3>
-            <div class="tag-list tag-list-learning"><span>Tableau</span><span>SQL</span><span>Power BI</span><span>DAX</span><span>Power Query</span></div>
+            <div class="tag-list tag-list-learning">
+              <span>Tableau</span><span>SQL</span><span>Power BI</span><span>DAX</span><span>Power Query</span>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="contact-section" id="contacto">
-      <div class="container contact-layout">
-        <div>
-          <p class="eyebrow">Contacto</p>
+  </main>
+
+  <footer class="footer" id="contacto">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-heading">
           <h2>Contáctame</h2>
         </div>
         <div class="contact-links">
           <a href="mailto:ezequielamurua@hotmail.com"><span>Email</span><strong>ezequielamurua@hotmail.com</strong></a>
-          <a href="https://www.linkedin.com/in/ezequielamurua" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><strong>linkedin.com/in/ezequielamurua ↗</strong></a>
+          <a href="https://www.linkedin.com/in/ezequielamurua" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><strong>linkedin.com/in/ezequielamurua</strong></a>
           <p><span>Ubicación</span><strong>Buenos Aires, Argentina</strong></p>
         </div>
       </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="container"><p>© <span id="year"></span> Ezequiel Amurúa</p><a href="mailto:ezequielamurua@hotmail.com">Contáctame</a></div>
+      <div class="footer-bottom">
+        <p>© <span id="year"></span> Ezequiel Amurúa</p>
+        <a href="#inicio">Volver arriba ↑</a>
+      </div>
+    </div>
   </footer>
 </body>
 </html>

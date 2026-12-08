@@ -37,4 +37,17 @@ if (toggle && menu) {
   });
 }
 
+const projectGrid = document.querySelector('#project-grid');
+const projectPrev = document.querySelector('#project-prev');
+const projectNext = document.querySelector('#project-next');
+function moveProjects(direction) {
+  if (!projectGrid) return;
+  const card = projectGrid.querySelector('.project-card');
+  if (!card) return;
+  const gap = 16;
+  projectGrid.scrollBy({ left: direction * (card.getBoundingClientRect().width + gap), behavior: 'smooth' });
+}
+projectPrev?.addEventListener('click', () => moveProjects(-1));
+projectNext?.addEventListener('click', () => moveProjects(1));
+
 document.querySelector('#year').textContent = new Date().getFullYear();
