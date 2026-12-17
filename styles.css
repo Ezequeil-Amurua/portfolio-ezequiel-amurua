@@ -152,6 +152,10 @@ a { color: inherit; }
 .tag-list { display: flex; flex-wrap: wrap; gap: 8px; }
 .tag-list span { display: inline-flex; align-items: center; min-height: 34px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 4px; background: #f7f9f8; color: var(--ink); }
 .tag-list-learning span { background: #edf5ef; border-color: #cadbd0; color: #386550; }
+@media (max-width: 700px) {
+  .tools-layout { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .tools-layout > div { min-width: 0; }
+}
 
 .contact-section { background: #17382f; }.contact-layout { align-items: start; }
 .contact-section h2 { color: white; }.contact-section .eyebrow { color: #b6cfc4; }
