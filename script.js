@@ -1,5 +1,5 @@
 const projects = [
-  { slug: 'analisis-comercial-ventas', name: 'Análisis comercial y de ventas', description: 'Análisis semanal de ventas por canal, estacionalidad y rotación de productos.', tools: 'Excel · Tablas dinámicas', status: 'Completado', category: 'Comercial' },
+  { slug: 'analisis-comercial-ventas', name: 'Análisis comercial y de ventas', description: 'Análisis semanal de ventas por canal, estacionalidad y rotación de productos.', tools: 'Excel · Tablas dinámicas', status: 'Completado', completionDate: '12/12/2026', category: 'Comercial' },
   { slug: 'comparacion-marcas-productos', name: 'Comparación de marcas y productos', description: 'Análisis comparativo de desempeño comercial entre marcas y familias de productos.', tools: 'Excel · Google Sheets', status: 'Planificado', category: 'Comparación' },
   { slug: 'inventarios-rotacion', name: 'Análisis de inventarios y rotación', description: 'Preparación de indicadores de rotación, reposición y comportamiento del stock.', tools: 'Excel · Análisis de datos', status: 'Planificado', category: 'Operaciones' },
   { slug: 'productos-farmacologicos', name: 'Productos farmacéuticos y antiparasitarios', description: 'Análisis planificado de ventas y estacionalidad de productos de esta categoría.', tools: 'Excel · Visualización', status: 'Planificado', category: 'Ventas' },
@@ -13,7 +13,7 @@ if (grid) {
     <a class="project-card" href="projects/project.html?project=${encodeURIComponent(project.slug)}">
       <div class="project-card-top">
         <span class="project-number">0${index + 1}</span>
-        <span class="status ${project.status === 'Completado' ? 'completed' : ''}">${project.status}</span>
+        <span class="status ${project.status === 'Completado' ? 'completed' : ''}">${project.completionDate ? `${project.completionDate} ✓` : project.status}</span>
       </div>
       <h3>${project.name}</h3>
       <p>${project.description}</p>

@@ -50,7 +50,7 @@
         <div class="detail-meta">
           <div id="detail-period-meta" hidden><span>Período analizado</span><strong id="detail-period"></strong></div>
           <div><span>Herramientas</span><strong id="detail-tools">Por definir</strong></div>
-          <div><span>Estado</span><strong id="detail-status-text">Planificado</strong></div>
+          <div id="detail-status-meta"><span>Estado</span><strong id="detail-status-text">Planificado</strong></div>
         </div>
       </header>
       <section class="detail-section project-specific" id="analysis-focus" hidden>
@@ -99,7 +99,7 @@
   <footer class="footer"><div class="container"><p>© <span id="year"></span> Ezequiel Amurúa</p><a href="../index.html">Volver al portfolio ↑</a></div></footer>
   <script>
     const projects = {
-      'analisis-comercial-ventas': ['Análisis comercial y de ventas', 'Análisis semanal de ventas por canal, estacionalidad y rotación de productos.', 'Excel · Tablas dinámicas', 'Completado', '07/12/2026 al 12/12/2026 (semanal)'],
+      'analisis-comercial-ventas': ['Análisis comercial y de ventas', 'Análisis semanal de ventas por canal, estacionalidad y rotación de productos.', 'Excel · Tablas dinámicas', 'Completado', '07/12/2026 al 12/12/2026 (semanal)', '12/12/2026'],
       'comparacion-marcas-productos': ['Comparación de marcas y productos', 'Análisis comparativo de desempeño comercial entre marcas y familias de productos.', 'Excel · Google Sheets'],
       'inventarios-rotacion': ['Análisis de inventarios y rotación', 'Preparación de indicadores de rotación, reposición y comportamiento del stock.', 'Excel · Análisis de datos'],
       'productos-farmacologicos': ['Productos farmacéuticos y antiparasitarios', 'Análisis planificado de ventas y estacionalidad de productos de esta categoría.', 'Excel · Visualización'],
@@ -113,9 +113,10 @@
       document.querySelector('#detail-title').textContent = data[0];
       document.querySelector('#detail-description').textContent = data[1];
       document.querySelector('#detail-tools').textContent = data[2];
-      document.querySelector('#detail-status').textContent = data[3] || 'Planificado';
+      document.querySelector('#detail-status').textContent = data[5] ? `${data[5]} ✓` : (data[3] || 'Planificado');
       document.querySelector('#detail-status-text').textContent = data[3] || 'Planificado';
       if (data[3] === 'Completado') document.querySelector('#detail-status').classList.add('completed');
+      if (data[5]) document.querySelector('#detail-status-meta').hidden = true;
       if (data[4]) {
         document.querySelector('#detail-period').textContent = data[4];
         document.querySelector('#detail-period-meta').hidden = false;
