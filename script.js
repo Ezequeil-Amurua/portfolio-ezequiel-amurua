@@ -1,10 +1,9 @@
 const projects = [
   { slug: 'analisis-comercial-ventas', name: 'Análisis comercial y de ventas', description: 'Análisis semanal de ventas por canal, estacionalidad y rotación de productos.', tools: 'Excel · Tablas dinámicas', status: 'Completado', completionDate: '12/12/2026', category: 'Comercial' },
-  { slug: 'comparacion-marcas-productos', name: 'Comparación de marcas y productos', description: 'Análisis comparativo de desempeño comercial entre marcas y familias de productos.', tools: 'Excel · Google Sheets', status: 'Planificado', category: 'Comparación' },
-  { slug: 'inventarios-rotacion', name: 'Análisis de inventarios y rotación', description: 'Preparación de indicadores de rotación, reposición y comportamiento del stock.', tools: 'Excel · Análisis de datos', status: 'Planificado', category: 'Operaciones' },
-  { slug: 'productos-farmacologicos', name: 'Productos farmacéuticos y antiparasitarios', description: 'Análisis planificado de ventas y estacionalidad de productos de esta categoría.', tools: 'Excel · Visualización', status: 'Planificado', category: 'Ventas' },
-  { slug: 'business-intelligence', name: 'Business Intelligence y dashboards', description: 'Espacio preparado para desarrollar dashboards y presentar indicadores empresariales.', tools: 'Tableau · Power BI', status: 'Planificado', category: 'BI' },
-  { slug: 'analisis-sql', name: 'Análisis de bases de datos mediante SQL', description: 'Proyecto preparado para consultar bases relacionales y analizar datos mediante SQL.', tools: 'SQL · Bases relacionales', status: 'Planificado', category: 'Datos' }
+  { slug: 'comparacion-marcas-productos', name: 'Comparación de marcas y productos', description: 'Análisis comparativo de desempeño comercial entre marcas y familias de productos.', tools: 'Excel · Google Sheets', status: 'Próximamente', category: 'Comparación' },
+  { slug: 'productos-farmacologicos', name: 'Productos farmacéuticos y antiparasitarios', description: 'Análisis planificado de ventas y estacionalidad de productos de esta categoría.', tools: 'Excel · Visualización', status: 'Próximamente', category: 'Ventas' },
+  { slug: 'business-intelligence', name: 'Business Intelligence y dashboards', description: 'Espacio preparado para desarrollar dashboards y presentar indicadores empresariales.', tools: 'Tableau · Power BI', status: 'Próximamente', category: 'BI' },
+  { slug: 'analisis-sql', name: 'Análisis de bases de datos mediante SQL', description: 'Proyecto preparado para consultar bases relacionales y analizar datos mediante SQL.', tools: 'SQL · Bases relacionales', status: 'Próximamente', category: 'Datos' }
 ];
 
 const grid = document.querySelector('#project-grid');
