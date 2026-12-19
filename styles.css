@@ -65,6 +65,7 @@ a { color: inherit; }
 .timeline { border-top: 1px solid var(--line); }
 .timeline-item { display: grid; grid-template-columns: 260px 1fr; gap: 30px; padding: 28px 0; border-bottom: 1px solid var(--line); }
 .timeline-date { margin: 4px 0 0; color: var(--blue); font-size: 13px; font-weight: 700; }
+.timeline-item .timeline-date-completed { color: #397153; }
 .timeline-item h3 { margin: 0 0 3px; font-family: "Manrope", sans-serif; font-size: 18px; color: var(--navy); }
 .timeline-item p { margin: 0; color: var(--muted); }
 .timeline-detail { margin-top: 8px !important; font-size: 13px; }

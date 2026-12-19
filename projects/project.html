@@ -98,7 +98,8 @@
   <footer class="footer"><div class="container"><p>© <span id="year"></span> Ezequiel Amurúa</p><a href="../index.html">Volver al portfolio ↑</a></div></footer>
   <script>
     const projects = {
-      'analisis-comercial-ventas': ['Análisis comercial y de ventas', 'Análisis semanal de ventas por canal, estacionalidad y rotación de productos.', 'Excel · Tablas dinámicas', 'Completado', '07/12/2026 al 12/12/2026 (semanal)', '12/12/2026'],
+      'analisis-comercial-ventas': ['Análisis comercial y de ventas semanal', 'Análisis semanal de ventas por canal, estacionalidad y rotación de productos.', 'Excel · Tablas dinámicas', 'Completado', '07/12/2026 al 12/12/2026 (semanal)', '12/12/2026'],
+      'analisis-comercial-ventas-mensual': ['Análisis comercial y de ventas mensual', 'Análisis mensual del desempeño comercial por rubro, quincena y mascotas.', 'Excel · Tablas dinámicas', 'Completado', 'Mes Noviembre/2026', '05/12/2026'],
       'comparacion-marcas-productos': ['Comparación de marcas y productos', 'Análisis comparativo de desempeño comercial entre marcas y familias de productos.', 'Excel · Google Sheets', 'Próximamente'],
       'productos-farmacologicos': ['Productos farmacéuticos y antiparasitarios', 'Análisis planificado de ventas y estacionalidad de productos de esta categoría.', 'Excel · Visualización', 'Próximamente'],
       'business-intelligence': ['Business Intelligence y dashboards', 'Espacio preparado para desarrollar dashboards y presentar indicadores empresariales.', 'Tableau · Power BI', 'Próximamente'],
@@ -120,14 +121,26 @@
         document.querySelector('#detail-period-meta').hidden = false;
       }
     }
-    if (slug === 'analisis-comercial-ventas') {
-      document.querySelector('#analysis-focus').hidden = false;
+    if (slug === 'analisis-comercial-ventas' || slug === 'analisis-comercial-ventas-mensual') {
+      const isMonthly = slug === 'analisis-comercial-ventas-mensual';
+      const projectLabel = `Análisis comercial y de ventas ${isMonthly ? 'mensual' : 'semanal'}`;
+      const assetPath = isMonthly
+        ? '../assets/projects/analisis-comercial-mensual-retail'
+        : '../assets/projects/analisis-comercial-ventas';
+      const workbookPath = isMonthly
+        ? `${assetPath}/analisis-comercial-mensual-retail-oficial.xlsx`
+        : `${assetPath}/documents/analisis-comercial-ventas-retail.xlsx`;
+      const dashboardPath = isMonthly
+        ? `${assetPath}/Dashboard.png`
+        : `${assetPath}/images/dashboard.png`;
+      const readmePath = isMonthly
+        ? `${assetPath}/README.png`
+        : `${assetPath}/images/README.png`;
+
+      document.querySelector('#analysis-focus').hidden = isMonthly;
       document.querySelector('#project-deliverables').hidden = false;
       document.querySelectorAll('.generic-detail-section').forEach(section => { section.hidden = true; });
 
-      const workbookPath = '../assets/projects/analisis-comercial-ventas/documents/analisis-comercial-ventas-retail.xlsx';
-      const dashboardPath = '../assets/projects/analisis-comercial-ventas/images/dashboard.png';
-      const readmePath = '../assets/projects/analisis-comercial-ventas/images/README.png';
       const workbookDownload = document.querySelector('#workbook-download');
       const workbookPending = document.querySelector('#workbook-pending');
       const dashboardButton = document.querySelector('#dashboard-open');
@@ -137,6 +150,9 @@
       const dashboardPending = document.querySelector('#dashboard-pending');
       const dashboardDialog = document.querySelector('#dashboard-dialog');
       const dashboardFull = document.querySelector('#dashboard-full');
+      workbookDownload.href = workbookPath;
+      document.querySelector('#dashboard-thumbnail').alt = `${projectLabel}: dashboard`;
+      document.querySelector('#readme-thumbnail').alt = `${projectLabel}: documentación y modelo de datos`;
 
       fetch(workbookPath, { method: 'HEAD' }).then(response => {
         if (response.ok) {
@@ -168,12 +184,12 @@
 
       dashboardButton.addEventListener('click', () => {
         dashboardFull.src = dashboardPath;
-        dashboardFull.alt = 'Dashboard del análisis comercial y de ventas ampliado';
+        dashboardFull.alt = `${projectLabel}: dashboard ampliado`;
         dashboardDialog.showModal();
       });
       readmeButton.addEventListener('click', () => {
         dashboardFull.src = readmePath;
-        dashboardFull.alt = 'Documentación y modelo de datos ampliados';
+        dashboardFull.alt = `${projectLabel}: documentación y modelo de datos ampliados`;
         dashboardDialog.showModal();
       });
     }
