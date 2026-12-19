@@ -29,6 +29,8 @@
     .dashboard-preview { display: block; width: 100%; padding: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 4px; background: var(--tint); cursor: zoom-in; text-align: left; }
     .dashboard-preview img { display: block; width: 100%; max-height: 280px; object-fit: cover; object-position: top; }
     .dashboard-preview span { display: block; padding: 10px 12px; color: var(--navy); font-size: 13px; font-weight: 700; }
+    .deliverable-visuals { display: grid; gap: 12px; }
+    .dashboard-preview.readme-preview img { max-height: 220px; object-fit: cover; }
     .dashboard-dialog { width: min(96vw, 1440px); max-width: none; max-height: 96vh; padding: 44px 16px 16px; overflow: auto; border: 0; border-radius: 6px; background: #10291f; }
     .dashboard-dialog::backdrop { background: rgba(8, 20, 15, .82); }
     .dashboard-dialog img { display: block; width: 100%; height: auto; max-height: calc(96vh - 60px); object-fit: contain; }
@@ -73,11 +75,17 @@
           <div class="deliverable">
             <h3>Dashboard</h3>
             <p>Vista del resultado final del análisis.</p>
-            <button class="dashboard-preview" id="dashboard-open" type="button" aria-label="Ampliar dashboard" hidden>
-              <img id="dashboard-thumbnail" alt="Dashboard del análisis comercial y de ventas">
-              <span>Ampliar dashboard ↗</span>
-            </button>
-            <p class="detail-placeholder" id="dashboard-pending">La imagen PNG del dashboard se añadirá aquí.</p>
+            <div class="deliverable-visuals">
+              <button class="dashboard-preview" id="dashboard-open" type="button" aria-label="Ampliar dashboard" hidden>
+                <img id="dashboard-thumbnail" alt="Dashboard del análisis comercial y de ventas">
+                <span>Ampliar dashboard ↗</span>
+              </button>
+              <button class="dashboard-preview readme-preview" id="readme-open" type="button" aria-label="Ampliar documentación y modelo de datos" hidden>
+                <img id="readme-thumbnail" alt="Documentación y modelo de datos del análisis">
+                <span>Documentación y modelo de datos ↗</span>
+              </button>
+            </div>
+            <p class="detail-placeholder" id="dashboard-pending">Las imágenes PNG del análisis se añadirán aquí.</p>
           </div>
         </div>
       </section>
@@ -128,12 +136,16 @@
 
       const workbookPath = '../assets/projects/analisis-comercial-ventas/documents/analisis-comercial-ventas-retail.xlsx';
       const dashboardPath = '../assets/projects/analisis-comercial-ventas/images/dashboard.png';
+      const readmePath = '../assets/projects/analisis-comercial-ventas/images/README.png';
       const workbookDownload = document.querySelector('#workbook-download');
       const workbookPending = document.querySelector('#workbook-pending');
       const dashboardButton = document.querySelector('#dashboard-open');
       const dashboardThumbnail = document.querySelector('#dashboard-thumbnail');
+      const readmeButton = document.querySelector('#readme-open');
+      const readmeThumbnail = document.querySelector('#readme-thumbnail');
       const dashboardPending = document.querySelector('#dashboard-pending');
       const dashboardDialog = document.querySelector('#dashboard-dialog');
+      const dashboardFull = document.querySelector('#dashboard-full');
 
       fetch(workbookPath, { method: 'HEAD' }).then(response => {
         if (response.ok) {
@@ -145,13 +157,34 @@
       fetch(dashboardPath, { method: 'HEAD' }).then(response => {
         if (response.ok) {
           dashboardThumbnail.src = dashboardPath;
-          document.querySelector('#dashboard-full').src = dashboardPath;
           dashboardButton.hidden = false;
-          dashboardPending.hidden = true;
         }
       }).catch(() => {});
 
-      dashboardButton.addEventListener('click', () => dashboardDialog.showModal());
+      fetch(readmePath, { method: 'HEAD' }).then(response => {
+        if (response.ok) {
+          readmeThumbnail.src = readmePath;
+          readmeButton.hidden = false;
+        }
+      }).catch(() => {});
+
+      Promise.all([
+        fetch(dashboardPath, { method: 'HEAD' }),
+        fetch(readmePath, { method: 'HEAD' })
+      ]).then(responses => {
+        if (responses.every(response => response.ok)) dashboardPending.hidden = true;
+      }).catch(() => {});
+
+      dashboardButton.addEventListener('click', () => {
+        dashboardFull.src = dashboardPath;
+        dashboardFull.alt = 'Dashboard del análisis comercial y de ventas ampliado';
+        dashboardDialog.showModal();
+      });
+      readmeButton.addEventListener('click', () => {
+        dashboardFull.src = readmePath;
+        dashboardFull.alt = 'Documentación y modelo de datos ampliados';
+        dashboardDialog.showModal();
+      });
     }
     document.querySelector('#year').textContent = new Date().getFullYear();
   </script>
